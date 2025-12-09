@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+/* instead of giving color directly use root variables */
+
+:root {
+    --bg-color: rgba(0, 0, 0, 0.888);
+    --fill-color: rgb(251, 254, 243);
+    --food-color: rgb(235, 59, 0);
+    --text-color: rgba(255, 255, 255, 0.778);
+
+    /* spacing variables */
+    --padding-xs: 4px;
+    --padding-sm: 8px;
+    --padding-md: 16px;
+    --padding-lg: 24px;
+    --padding-xl: 32px;
+    --padding-2xl: 40px;
+    --padding-3xl: 48px;
+
+    /* border-color variables */
+    --border-color-primary: rgb(85, 82, 82);
+
+    /* border-radius */
+    --border-radius-xs: 4px;
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 16px;
+    --border-radius-xl: 20px;
+    --border-radius-2xl: 24px;
+}
+
+html {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+main {
+    width: 100%;
+    height: 100%;
+}
+
+section {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: var(--padding-2xl);
+    gap: var(--padding-lg);
+}
+
+.modal {
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.147);
+    backdrop-filter: blur(4px);
+    position: fixed;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal .start-game,
+.modal .restart-game {
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-sm);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal .restart-game {
+    display: none;
+}
+
+.btn {
+    padding: var(--padding-sm) var(--padding-md);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+.infos {
+    display: flex;
+    justify-content: space-between;
+}
+
+.info {
+    border: 1px solid var(--border-color-primary);
+    border-radius: var(--border-radius-md);
+    padding: var(--padding-sm) var(--padding-md);
+}
+
+.board {
+    /* border: 1px solid var(--border-color-primary); */
+    flex-grow: 1;
+    display: grid;
+    /* grid-template-columns: repeat(auto-fill, 30px); */
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(40px, 1fr));
+}
+
+.block {
+    border-radius: 50%;
+    border: 1px solid var(--border-color-primary);
+    /* width: 30px;
+    height: 30px; */
+    font-size: small;
+    text-align: center;
+    overflow: hidden;
+}
+
+.fill {
+    background-color: var(--fill-color);
+}
+
+.food {
+    background-color: var(--food-color);
+}
